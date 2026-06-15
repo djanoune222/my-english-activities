@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>🧪 التحكم الهرموني والمحور النخامي – الغدي | علوم الطبيعة والحياة (الصفحة 20)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #eef2e6 0%, #d0ddb8 100%);
+            font-family: 'Segoe UI', 'Tajawal', 'Amiri', 'Cairo', 'Traditional Arabic', sans-serif;
+            padding: 1.8rem 1rem;
+            min-height: 100vh;
+        }
+
+        .master-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+        }
+
+        /* اللوحة المرجعية (ملخص الصفحة 20) */
+        .ref-panel {
+            flex: 1.2;
+            min-width: 280px;
+            background: #fffef7;
+            border-radius: 48px 28px 48px 28px;
+            box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.15);
+            border: 1px solid #e2d09b;
+            overflow: hidden;
+            backdrop-filter: blur(1px);
+            height: fit-content;
+        }
+
+        .ref-header {
+            background: #8b5a2b;
+            color: #fff3cf;
+            padding: 1rem 1.2rem;
+            text-align: center;
+        }
+
+        .ref-header h3 {
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .ref-content {
+            padding: 1.4rem;
+            max-height: 70vh;
+            overflow-y: auto;
+            line-height: 1.65;
+            font-size: 0.9rem;
+            color: #2f462a;
+        }
+
+        .ref-content p {
+            margin-bottom: 0.9rem;
+            border-right: 4px solid #c7aa68;
+            padding-right: 12px;
+        }
+
+        .ref-content strong {
+            color: #9b5e2c;
+        }
+
+        .highlight {
+            background: #fff0cf;
+            padding: 0.1rem 0.3rem;
+            border-radius: 12px;
+            font-weight: bold;
+        }
+
+        /* منطقة اللعبة */
+        .game-panel {
+            flex: 1.8;
+            min-width: 340px;
+            background: #fffffffb;
+            border-radius: 56px 36px 56px 36px;
+            box-shadow: 0 28px 40px -15px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+            border: 1px solid #eedaa6;
+        }
+
+        .game-header {
+            background: #5f4128;
+            padding: 1.2rem 1.5rem;
+            color: #fff2da;
+            text-align: center;
+        }
+
+        .game-header h2 {
+            font-size: 1.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .stats-bar {
+            display: flex;
+            justify-content: space-between;
+            background: #f4efdf;
+            padding: 0.6rem 1.2rem;
+            border-radius: 80px;
+            margin-bottom: 1.8rem;
+            font-weight: bold;
+        }
+
+        .q-counter {
+            background: #5f4128;
+            color: #ffefc4;
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+        }
+
+        .score-badge {
+            background: #fff0bc;
+            color: #5a3e22;
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+        }
+
+        .quiz-card {
+            background: #fefaf0;
+            border-radius: 44px;
+            padding: 1.8rem 1.5rem;
+            box-shadow: 0 6px 0 #e3d4ae;
+            border: 1px solid #f3e6c6;
+        }
+
+        .question-text {
+            font-size: 1.45rem;
+            line-height: 1.5;
+            font-weight: 600;
+            color: #2c522b;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+            margin: 0 0 1.2rem;
+        }
+
+        .opt-btn {
+            background: #fffdf3;
+            border: 2px solid #dbce99;
+            padding: 0.85rem;
+            border-radius: 60px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+            text-align: center;
+            color: #2b5128;
+            font-family: inherit;
+        }
+
+        .opt-btn:hover:not(:disabled) {
+            background: #f1e9cf;
+            transform: scale(0.98);
+            border-color: #bc9e58;
+        }
+
+        .correct-opt {
+            background: #cbe6c4;
+            border-color: #2d7a2d;
+            color: #195a19;
+        }
+
+        .wrong-opt {
+            background: #ffd6cc;
+            border-color: #bc5432;
+            color: #882e1a;
+            text-decoration: line-through;
+        }
+
+        .feedback-area {
+            background: #f6efdd;
+            border-right: 8px solid #c7a459;
+            padding: 0.9rem;
+            border-radius: 32px;
+            margin: 1rem 0;
+            font-size: 0.95rem;
+        }
+
+        .next-hint {
+            text-align: center;
+            font-size: 0.8rem;
+            color: #7c663a;
+        }
+
+        .restart-btn {
+            background: #6f4f2e;
+            border: none;
+            color: white;
+            padding: 0.8rem;
+            font-size: 1rem;
+            border-radius: 60px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+            margin-top: 1.2rem;
+            transition: 0.2s;
+        }
+
+        .restart-btn:hover {
+            background: #8b653c;
+            transform: translateY(-2px);
+        }
+
+        .result-screen {
+            text-align: center;
+            padding: 1rem;
+        }
+
+        .final-score {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #e9b553, #d17a29);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin: 0.5rem 0;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.7rem;
+            color: #5e4a2e;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+
+<div class="master-grid">
+    <!-- الجانب الأيمن: ملخص الصفحة 20 (المحتوى العلمي المستنتج من المنهاج الرسمي) -->
+    <div class="ref-panel">
+        <div class="ref-header">
+            <h3>📖 الصفحة 20 – المحتوى الرسمي</h3>
+            <span>التحكم الهرموني – المحور تحت السريري – النخامي – الغدي</span>
+        </div>
+        <div class="ref-content">
+            <p><strong>🧪 وضعية الانطلاق السريرية:</strong> أورام في مستوى الدماغ تؤدي إلى خلل وظيفي في الغدد الجنسية، مما يطرح مشكلة تأثير الدماغ على وظيفة المبيض والخصية.</p>
+            <p><strong>🔬 التجارب الاستنتاجية:</strong>
+                <br>• تحليل نتائج استئصال الغدة النخامية (hypophysectomie) على الغدد الجنسية.
+                <br>• حقن مستخلصات الفص الأمامي للنخامية في حيوانات مستأصلة النخامية → تعيد النشاط.
+                <br>• تأثير المنطقة تحت السريرية (hypothalamus) على النخامية عبر تجارب الاستئصال والحقن.
+            </p>
+            <p><strong>🧠 المحور تحت السريري – النخامي – الغدي (محور HPG):</strong>
+                <br>• <span class="highlight">تحت السرير البصري</span> (hypothalamus) يفرز هرمونات <strong>محررة (GnRH)</strong> تعمل على الغدة النخامية الأمامية.
+                <br>• <span class="highlight">الغدة النخامية</span> (hypophyse) تفرز هرمونات <strong>موجهة للغدد التناسلية (FSH و LH)</strong>.
+                <br>• <span class="highlight">الغدد الجنسية</span> (المبيض والخصية) تفرز الهرمونات الجنسية (استروجين، بروجسترون، تستوستيرون).
+                <br>• هذه الهرمونات تمارس <strong>تأثير راجع (feedback)</strong> على تحت السرير والنخامية.
+            </p>
+            <p><strong>🎯 الكفاءة المستهدفة:</strong> يحدد دور النظام الهرموني في إعادة التوازن الوظيفي للعضوية، ويفهم التناسق بين الغدد الصماء.</p>
+            <p><em>🔑 المفاهيم الأساسية: تحت السرير البصري، غدة نخامية، GnRH، FSH، LH، هرمونات جنسية، تأثير راجع (رجوع سلبي/إيجابي)، تناسق هرموني.</em></p>
+        </div>
+    </div>
+
+    <!-- الجانب الأيسر: لعبة تفاعلية -->
+    <div class="game-panel">
+        <div class="game-header">
+            <h2>🧪 تحدّي المحور الهرموني 🧬</h2>
+            <p>اختبر معلوماتك المستوحاة من الصفحة 20 (التحكم الهرموني – تحت السرير – النخامية – الغدد الجنسية)</p>
+        </div>
+        <div style="padding: 1.8rem 1.5rem;" id="gameDynamicZone">
+            <div id="activeGameBlock">
+                <div class="stats-bar">
+                    <div class="q-counter">📌 السؤال <span id="currentQ">1</span> / <span id="totalQ"></span></div>
+                    <div class="score-badge">🏆 النقاط: <span id="scoreValue">0</span></div>
+                </div>
+                <div class="quiz-card">
+                    <div class="question-text" id="questionText"></div>
+                    <div class="options-list" id="optionsContainer"></div>
+                    <div class="feedback-area" id="feedbackMsg"></div>
+                    <div class="next-hint" id="nextHintMsg">✨ اختر الإجابة الصحيحة استناداً إلى محتوى الصفحة 20</div>
+                </div>
+            </div>
+
+            <div id="resultBlock" class="result-screen hidden">
+                <h2 style="color:#5a3e22;">🏁 أتممت التحدي!</h2>
+                <div class="final-score" id="finalScoreSpan">0</div>
+                <div>من أصل <span id="totalQuestionsFinal"></span> أسئلة</div>
+                <button class="restart-btn" id="globalRestartBtn">🔄 إعادة اللعبة</button>
+                <p style="margin-top: 1rem; font-size: 0.8rem;">📘 راجع ملخص الصفحة 20 لتثبيت مفاهيم التناسق الهرموني</p>
+            </div>
+        </div>
+    </div>
+</div>
+<footer>
+    📘 المفتشية العامة للتربية الوطنية – مديرية التعليم الثانوي | علوم الطبيعة والحياة – السنة أولى جذع مشترك علوم وتكنولوجيا (المحتوى العلمي الصفحة 20 – التحكم الهرموني والمحور تحت السريري النخامي الغدي)
+</footer>
+
+<script>
+    // --------------------------------------------------------------
+    // أسئلة مستوحاة حصرياً من الصفحة 20: التحكم الهرموني، تحت السرير، النخامية، الغدد الجنسية، التغذية الراجعة
+    // --------------------------------------------------------------
+    const questionsBank = [
+        {
+            text: "أي بنية عصبية في الدماغ تتحكم في نشاط الغدة النخامية عبر إفراز هرمونات محررة؟",
+            options: [
+                "المخيخ",
+                "تحت السرير البصري (الوطاء – hypothalamus)",
+                "الجسر",
+                "المهاد"
+            ],
+            correctIndex: 1,
+            explanation: "🧠 تحت السرير البصري (hypothalamus) يفرز هرمونات محررة (مثل GnRH) التي تتحكم في الغدة النخامية الأمامية."
+        },
+        {
+            text: "ما هو الهرمون الذي يفرزه تحت السرير البصري لتنظيم إفراز هرمونات الغدد التناسلية من النخامية؟",
+            options: [
+                "FSH",
+                "LH",
+                "GnRH (الهرمون المطلق لموجهات الغدد التناسلية)",
+                "البرولاكتين"
+            ],
+            correctIndex: 2,
+            explanation: "📌 GnRH (Gonadotropin-Releasing Hormone) هو الهرمون المطلق الذي يحفز النخامية على إفراز FSH و LH."
+        },
+        {
+            text: "أي تجربة تُظهر تأثير الغدة النخامية على الغدد الجنسية؟",
+            options: [
+                "استئصال الخصية فقط",
+                "حقن مستخلصات الفص الأمامي للغدة النخامية لفأرة بالغة",
+                "قطع العصب المبهم",
+                "استئصال البنكرياس"
+            ],
+            correctIndex: 1,
+            explanation: "🧪 يحلل نتائج استئصال وحقن مستخلصات الفص الأمامي للغدة النخامية لفأرة بالغة ليبين تأثير النخامية على الغدد الجنسية."
+        },
+        {
+            text: "ما اسم الهرمونين اللذين تفرزهما الغدة النخامية الأمامية ويؤثران مباشرة على المبيض والخصية؟",
+            options: [
+                "الأستروجين والبروجسترون",
+                "FSH و LH (الهرمونات الموجهة للغدد التناسلية)",
+                "GnRH و الأوكسيتوسين",
+                "الأنسولين والجلوكاجون"
+            ],
+            correctIndex: 1,
+            explanation: "🧬 FSH (الهرمون المنبه للجريب) و LH (الهرمون الملوتن) يتحكمان في وظائف المبيض والخصية."
+        },
+        {
+            text: "أي هرمون تفرزه الغدة النخامية ويحفز نمو الجريبات في المبيض؟",
+            options: [
+                "LH",
+                "FSH",
+                "GnRH",
+                "البروجسترون"
+            ],
+            correctIndex: 1,
+            explanation: "🌱 FSH (الهرمون المنبه للجريب) يحفز نمو الجريبات المبيضية وإنتاج الاستروجين."
+        },
+        {
+            text: "ما هو المصطلح الذي يصف تنظيم إفراز الهرمونات عبر تأثير هرمونات الغدد المستهدفة على تحت السرير والنخامية؟",
+            options: [
+                "الانقسام الخيطي",
+                "التغذية الراجعة (feedback)",
+                "التخمر",
+                "التركيب الضوئي"
+            ],
+            correctIndex: 1,
+            explanation: "🔄 الهرمونات الجنسية (استروجين، بروجسترون، تيستوستيرون) تمارس تأثيراً راجعاً (سلبي أو إيجابي) على تحت السرير والنخامية لتنظيم إفراز GnRH و FSH/LH."
+        },
+        {
+            text: "في حالة ورم في منطقة تحت السرير البصري، كيف يتأثر النشاط الهرموني للغدد الجنسية؟",
+            options: [
+                "لا يتأثر",
+                "يختل إفراز GnRH مما يؤثر على النخامية والغدد الجنسية",
+                "يزيد إفراز الأنسولين",
+                "ينخفض إفراز الأدرينالين"
+            ],
+            correctIndex: 1,
+            explanation: "🧠 ورم تحت السرير البصري يعطل إنتاج GnRH، وبالتالي ينخفض إفراز FSH و LH من النخامية، مما يسبب خللاً في وظائف المبيض/الخصية."
+        },
+        {
+            text: "أي من هذه النتائج تدعم دور الغدة النخامية في التحكم بالغدد الجنسية؟",
+            options: [
+                "استئصال المبيض يوقف الدورة الشهرية",
+                "حقن مستخلص النخامية يعيد نشاط الغدد الجنسية في حيوان مستأصل النخامية",
+                "قطع العصب المبهم يسرع النبض",
+                "استئصال البنكرياس يرفع السكر"
+            ],
+            correctIndex: 1,
+            explanation: "🧪 تحليل نتائج استئصال النخامية ثم حقن مستخلصاتها يوضح أن النخامية تفرز هرمونات تتحكم في الغدد الجنسية."
+        },
+        {
+            text: "ما هو الهرمون الأساسي الذي تفرزه الخصية (الغدة الجنسية الذكرية)؟",
+            options: [
+                "الاستروجين",
+                "البروجسترون",
+                "التستوستيرون",
+                "GnRH"
+            ],
+            correctIndex: 2,
+            explanation: "🧬 التستوستيرون هو الهرمون الجنسي الذكري الرئيسي الذي تفرزه خلايا لايديغ في الخصية تحت تأثير LH."
+        },
+        {
+            text: "أي من العبارات تصف المحور تحت السرير – النخامي – الغدي (محور HPG)؟",
+            options: [
+                "سلسلة من الغدد الهضمية",
+                "نظام تنظيمي هرموني يتحكم في وظائف الغدد الجنسية والتكاثر",
+                "جزء من الجهاز العصبي الإرادي",
+                "مسار للألياف العصبية الحركية"
+            ],
+            correctIndex: 1,
+            explanation: "🔄 المحور HPG (Hypothalamus-Pituitary-Gonad) هو نظام تنظيمي هرموني أساسي للتكاثر وإفراز الهرمونات الجنسية."
+        },
+        {
+            text: "أي هرمون تفرزه الغدة النخامية ويُسبب الإباضة وتكوين الجسم الأصفر؟",
+            options: [
+                "FSH",
+                "LH",
+                "GnRH",
+                "الاستروجين"
+            ],
+            correctIndex: 1,
+            explanation: "🥚 LH (الهرمون الملوتن) يحفز الإباضة في منتصف الدورة وتكوين الجسم الأصفر وإفراز البروجسترون."
+        },
+        {
+            text: "ما هو التأثير الراجع (التغذية الراجعة) الذي تمارسه مستويات مرتفعة من الاستروجين على تحت السرير والنخامية في منتصف الدورة؟",
+            options: [
+                "تأثير سلبي (يثبط)",
+                "تأثير إيجابي (يحفز) – يسبب ارتفاع حاد في LH",
+                "لا تأثير",
+                "تأثير عكسي على الغدة الدرقية"
+            ],
+            correctIndex: 1,
+            explanation: "📈 في منتصف الدورة، الارتفاع الكبير للاستروجين يمارس تغذية راجعة إيجابية على تحت السرير والنخامية، مما يؤدي إلى اندفاع LH (peak LH) وحدوث الإباضة."
+        }
+    ];
+
+    // متغيرات اللعبة
+    let currentQuestions = [];
+    let currentIndex = 0;
+    let currentScore = 0;
+    let canAnswer = true;
+    let timeoutId = null;
+
+    // عناصر DOM
+    const activeBlock = document.getElementById('activeGameBlock');
+    const resultBlock = document.getElementById('resultBlock');
+    const questionTextEl = document.getElementById('questionText');
+    const optionsContainer = document.getElementById('optionsContainer');
+    const feedbackDiv = document.getElementById('feedbackMsg');
+    const nextHint = document.getElementById('nextHintMsg');
+    const currentQSpan = document.getElementById('currentQ');
+    const totalQSpan = document.getElementById('totalQ');
+    const scoreSpan = document.getElementById('scoreValue');
+    const finalScoreSpanElem = document.getElementById('finalScoreSpan');
+    const totalFinalSpan = document.getElementById('totalQuestionsFinal');
+    const globalRestart = document.getElementById('globalRestartBtn');
+
+    // اختيار 10 أسئلة عشوائية من البنك
+    function selectRandomQuestions(count = 10) {
+        const shuffled = [...questionsBank];
+        for (let i = shuffled.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+        }
+        return shuffled.slice(0, count);
+    }
+
+    function updateStatsUI() {
+        scoreSpan.innerText = currentScore;
+        totalQSpan.innerText = currentQuestions.length;
+        totalFinalSpan.innerText = currentQuestions.length;
+    }
+
+    function loadQuestion() {
+        if (currentIndex >= currentQuestions.length) {
+            endGame();
+            return;
+        }
+        canAnswer = true;
+        const q = currentQuestions[currentIndex];
+        questionTextEl.innerText = q.text;
+        currentQSpan.innerText = currentIndex + 1;
+
+        // خلط الخيارات
+        const opts = [...q.options];
+        for (let i = opts.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [opts[i], opts[j]] = [opts[j], opts[i]];
+        }
+        optionsContainer.innerHTML = '';
+        opts.forEach(opt => {
+            const btn = document.createElement('button');
+            btn.className = 'opt-btn';
+            btn.innerText = opt;
+            btn.dataset.optValue = opt;
+            btn.addEventListener('click', () => handleAnswer(opt, q.correctIndex, q.options, q.explanation, btn));
+            optionsContainer.appendChild(btn);
+        });
+        feedbackDiv.innerHTML = '📖 استند إلى ملخص الصفحة 20 لاختيار الإجابة الصحيحة.';
+        feedbackDiv.style.background = "#f6efdd";
+        nextHint.innerHTML = '⏳ ستنتقل إلى السؤال التالي بعد التصحيح.';
+        // إزالة التلوين السابق
+        document.querySelectorAll('.opt-btn').forEach(btn => {
+            btn.classList.remove('correct-opt', 'wrong-opt');
+            btn.disabled = false;
+            btn.style.opacity = '1';
+        });
+    }
+
+    function handleAnswer(selected, correctIdx, allOptions, explanation, btnElement) {
+        if (!canAnswer) return;
+        canAnswer = false;
+        const correctAnswer = allOptions[correctIdx];
+        const isCorrect = (selected === correctAnswer);
+
+        const allBtns = document.querySelectorAll('.opt-btn');
+        allBtns.forEach(btn => { btn.disabled = true; });
+        allBtns.forEach(btn => {
+            if (btn.dataset.optValue === correctAnswer) {
+                btn.classList.add('correct-opt');
+            }
+            if (btn.dataset.optValue === selected && !isCorrect) {
+                btn.classList.add('wrong-opt');
+            }
+        });
+
+        if (isCorrect) {
+            currentScore++;
+            scoreSpan.innerText = currentScore;
+            feedbackDiv.innerHTML = `✅ صحيح! ${explanation}`;
+            feedbackDiv.style.background = "#daf1d4";
+        } else {
+            feedbackDiv.innerHTML = `❌ خطأ. الإجابة الصحيحة: "${correctAnswer}". ${explanation}`;
+            feedbackDiv.style.background = "#ffe0d6";
+        }
+        nextHint.innerHTML = '⏩ الانتقال إلى السؤال التالي...';
+
+        if (timeoutId) clearTimeout(timeoutId);
+        timeoutId = setTimeout(() => {
+            currentIndex++;
+            if (currentIndex < currentQuestions.length) {
+                loadQuestion();
+            } else {
+                endGame();
+            }
+            timeoutId = null;
+        }, 2800);
+    }
+
+    function endGame() {
+        if (timeoutId) clearTimeout(timeoutId);
+        activeBlock.classList.add('hidden');
+        resultBlock.classList.remove('hidden');
+        finalScoreSpanElem.innerText = `${currentScore}`;
+    }
+
+    function restartGame() {
+        if (timeoutId) clearTimeout(timeoutId);
+        currentQuestions = selectRandomQuestions(10);
+        currentIndex = 0;
+        currentScore = 0;
+        canAnswer = true;
+        updateStatsUI();
+        activeBlock.classList.remove('hidden');
+        resultBlock.classList.add('hidden');
+        loadQuestion();
+    }
+
+    // بدء اللعبة
+    restartGame();
+
+    // ربط زر إعادة التشغيل
+    globalRestart.addEventListener('click', () => restartGame());
+</script>
+</body>
+</html>
